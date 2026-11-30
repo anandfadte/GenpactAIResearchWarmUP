@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Brief — Genpact · AI for Research & Analytics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FAF9F6;
+  --surface: #FFFFFF;
+  --surface-2: #F1F1ED;
+  --ink: #172A3A;
+  --muted: #5E6E7B;
+  --line: #E2E2DC;
+  --accent: #0B6B61;
+  --accent-2: #0E8578;
+  --accent-soft: #E7F2F0;
+  --warn: #B45309;
+  --warn-bg: #FFFBEB;
+  --warn-border: #F59E0B;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Public Sans', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'kern' 1, 'liga' 1;
+}
+
+strong, b { font-weight: 700; }
+em, i { font-style: italic; }
+
+button { font-family: inherit; cursor: pointer; }
+
+.page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 48px 32px 64px;
+}
+
+/* Header */
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 12px;
+}
+.title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(38px, 6vw, 62px);
+  font-weight: 700;
+  line-height: 0.98;
+  color: var(--ink);
+  margin: 0 0 16px;
+  letter-spacing: -0.02em;
+  font-optical-sizing: auto;
+}
+.subtitle {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--muted);
+  margin: 0 0 32px;
+  max-width: 560px;
+  line-height: 1.6;
+}
+
+/* Timer */
+.timer-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface-2);
+  border-radius: 16px;
+  padding: 14px 20px;
+  margin-bottom: 24px;
+}
+.timer-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.timer-display {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--ink);
+  min-width: 56px;
+  transition: color 0.3s;
+}
+.timer-display.urgent { color: #DC2626; }
+.timer-status {
+  font-size: 13px;
+  color: var(--muted);
+  flex: 1;
+}
+.timer-buttons { margin-left: auto; }
+
+/* Buttons */
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 24px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  transition: background 0.15s, transform 0.1s, opacity 0.15s;
+}
+.btn-primary:hover:not(:disabled) { background: var(--accent-2); }
+.btn-primary:active:not(:disabled) { transform: scale(0.97); }
+.btn-primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  padding: 10px 24px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: border-color 0.15s, background 0.15s;
+}
+.btn-secondary:hover { border-color: var(--muted); background: var(--surface-2); }
+
+/* Scenario card */
+.scenario-card {
+  background: var(--ink);
+  color: #fff;
+  border-radius: 20px;
+  padding: 32px 36px;
+  margin-bottom: 20px;
+}
+.scenario-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #7EC8C0;
+  margin: 0 0 12px;
+}
+.scenario-text {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.7;
+  margin: 0 0 14px;
+  opacity: 0.95;
+}
+.scenario-hint {
+  font-size: 14px;
+  font-weight: 400;
+  font-style: italic;
+  opacity: 0.65;
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+
+/* Step section */
+.step-section {
+  background: var(--surface);
+  border-radius: 20px;
+  border-top: 3px solid var(--accent);
+  padding: 36px;
+  margin-bottom: 20px;
+}
+.step-header {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  margin-bottom: 28px;
+}
+.step-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 20px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 6px var(--accent-soft);
+  letter-spacing: -0.02em;
+}
+.step-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 6px;
+}
+.step-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 8px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  font-optical-sizing: auto;
+}
+.step-desc {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.55;
+}
+
+/* Finding cards */
+.findings-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.finding-card {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: 18px 22px;
+  cursor: pointer;
+  transition: border-color 0.18s, background 0.18s, transform 0.1s;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  user-select: none;
+}
+.finding-card:hover {
+  border-color: var(--accent);
+  background: #FAFFFE;
+}
+.finding-card.selected {
+  border-color: var(--accent);
+  border-width: 2px;
+  background: var(--accent-soft);
+}
+.finding-card:active { transform: scale(0.998); }
+
+.finding-num {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--line);
+  min-width: 30px;
+  flex-shrink: 0;
+  line-height: 1;
+  margin-top: 3px;
+  transition: color 0.18s;
+}
+.finding-card.selected .finding-num { color: var(--accent); }
+
+.finding-body { flex: 1; }
+.finding-source {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 5px;
+}
+.finding-text {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.finding-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  flex-shrink: 0;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.18s, border-color 0.18s;
+}
+.finding-card.selected .finding-check {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.check-icon { display: none; }
+.finding-card.selected .check-icon { display: block; }
+
+/* Submit row */
+.submit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 4px;
+}
+.selection-label {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Reveal section */
+.reveal-section {
+  background: var(--surface);
+  border-radius: 20px;
+  border-top: 3px solid var(--accent);
+  padding: 36px;
+  margin-bottom: 20px;
+}
+.reveal-result {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 38px;
+  font-weight: 700;
+  margin: 8px 0 8px;
+  line-height: 1;
+}
+.reveal-result.r-correct { color: var(--accent); }
+.reveal-result.r-partial  { color: var(--warn); }
+.reveal-result.r-miss     { color: var(--muted); }
+.reveal-desc {
+  font-size: 16px;
+  color: var(--muted);
+  margin: 0 0 28px;
+}
+
+/* Reveal finding rows */
+.reveal-findings {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.rfinding {
+  border-radius: 14px;
+  padding: 14px 18px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  transition: opacity 0.3s;
+}
+.rfinding.rf-correct {
+  background: var(--accent-soft);
+  border: 1.5px solid var(--accent);
+}
+.rfinding.rf-wrong {
+  background: var(--surface-2);
+  border: 1.5px solid var(--line);
+  opacity: 0.6;
+}
+.rfinding.rf-missed {
+  background: var(--warn-bg);
+  border: 1.5px solid var(--warn-border);
+}
+.rfinding.rf-neutral {
+  background: var(--surface-2);
+  border: 1.5px solid var(--line);
+  opacity: 0.45;
+}
+.rfinding-num {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--muted);
+  min-width: 26px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.rfinding.rf-correct .rfinding-num { color: var(--accent); }
+.rfinding-body { flex: 1; }
+.rfinding-source {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 3px;
+}
+.rfinding-text {
+  font-size: 14px;
+  color: var(--ink);
+  margin: 0 0 4px;
+  line-height: 1.5;
+}
+.rfinding-verdict {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+  font-style: italic;
+}
+.rfinding.rf-correct .rfinding-verdict { color: var(--accent); font-style: normal; font-weight: 600; }
+.rfinding.rf-missed  .rfinding-verdict { color: var(--warn); font-style: normal; font-weight: 600; }
+.rfinding-tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  white-space: nowrap;
+}
+.tag-root   { background: var(--accent); color: #fff; }
+.tag-missed { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
+.tag-noise  { background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); }
+
+/* Explanation box */
+.explanation-box {
+  background: var(--ink);
+  color: #fff;
+  border-radius: 16px;
+  padding: 24px 28px;
+  margin-bottom: 16px;
+}
+.expl-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #7EC8C0;
+  margin: 0 0 8px;
+}
+.expl-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 10px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  font-optical-sizing: auto;
+}
+.expl-text {
+  font-size: 15px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.82);
+  margin: 0;
+  line-height: 1.7;
+}
+
+/* Non-negotiable strip */
+.nn-strip {
+  background: var(--accent-soft);
+  border: 1.5px solid var(--accent);
+  border-radius: 16px;
+  padding: 20px 24px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: 28px;
+}
+.nn-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #fff;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 17px;
+  font-weight: 700;
+}
+.nn-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 4px;
+}
+.nn-text {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.6;
+}
+.nn-text strong {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* Score block */
+.score-block {
+  background: var(--surface-2);
+  border-radius: 16px;
+  padding: 22px 26px;
+  margin-bottom: 24px;
+}
+.score-number-row {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.score-number {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+}
+.score-denom {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1;
+  margin-right: 10px;
+}
+.score-band {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 14px;
+  border-radius: 999px;
+  align-self: center;
+}
+.band-expert  { background: var(--accent); color: #fff; }
+.band-strong  { background: var(--accent-soft); color: var(--accent); }
+.band-develop { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
+.band-low     { background: var(--surface); color: var(--muted); border: 1.5px solid var(--line); }
+.score-line {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.try-again-row {
+  display: flex;
+  justify-content: center;
+}
+
+.hidden { display: none !important; }
+
+/* Case File */
+.casefile-section {
+  margin-bottom: 20px;
+}
+.casefile-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+.casefile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.casefile-card {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+.cf-source {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 10px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid var(--line);
+}
+.cf-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.cf-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+.cf-fact:first-child {
+  border-top: none;
+  padding-top: 2px;
+}
+.cf-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+  align-self: flex-start;
+}
+.cf-value {
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.45;
+  font-weight: 400;
+}
+
+@media (max-width: 640px) {
+  .page { padding: 28px 18px 48px; }
+  .step-section, .reveal-section { padding: 24px 18px; }
+  .scenario-card { padding: 22px 18px; }
+  .step-header { flex-direction: column; gap: 12px; }
+  .finding-card { padding: 14px 16px; gap: 12px; }
+  .submit-row { flex-direction: column; align-items: flex-end; gap: 10px; }
+  .explanation-box { padding: 20px; }
+  .nn-strip { padding: 16px 18px; gap: 12px; }
+  .casefile-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <p class="eyebrow">Genpact &nbsp;·&nbsp; AI for Research &amp; Analytics &nbsp;·&nbsp; Warm-Up &nbsp;·&nbsp; 3 Minutes</p>
+    <h1 class="title">The Brief</h1>
+    <p class="subtitle">Your Genpact team delivered a research engagement to MetLife. The client went silent. AI pulled five findings from the engagement file. Which ones explain what went wrong? Apply your practitioner judgment.</p>
+  </header>
+
+  <div class="timer-row">
+    <span class="timer-label">Time</span>
+    <span class="timer-display" id="timer-display">3:00</span>
+    <span class="timer-status" id="timer-status">Ready when you are</span>
+    <div class="timer-buttons">
+      <button class="btn-primary" id="btn-start" onclick="startTimer()">Start</button>
+    </div>
+  </div>
+
+  <div class="scenario-card">
+    <p class="scenario-eyebrow">The Situation</p>
+    <p class="scenario-text">You are Operations Head at Genpact, managing the MetLife UK research and analytics account. Your team completed a 6-week engagement for MetLife's Strategy &amp; Planning unit — the brief: support their decision on entering the UK SME group benefits market. The report ran to 48 pages and 400 analyst hours. Three months on, MetLife has not shared any decisions. No follow-up call has been scheduled. Two emails from your Engagement Director have gone unanswered.</p>
+    <p class="scenario-hint">Review the engagement file below — this is what AI looked at.</p>
+  </div>
+
+  <section class="casefile-section">
+    <p class="casefile-eyebrow">Engagement File — Source Data AI Analyzed</p>
+    <div class="casefile-grid">
+
+      <div class="casefile-card">
+        <p class="cf-source">MetLife Research Brief</p>
+        <div class="cf-facts">
+          <div class="cf-fact">
+            <span class="cf-label">Client</span>
+            <span class="cf-value">MetLife UK — Strategy &amp; Planning unit</span>
+          </div>
+          <div class="cf-fact">
+            <span class="cf-label">Brief stated</span>
+            <span class="cf-value">Identify viable entry points for MetLife UK in the SME group benefits segment (10–250 employee firms)</span>
+          </div>
+          <div class="cf-fact">
+            <span class="cf-label">Output requested</span>
+            <span class="cf-value">3–5 go-to-market options with risk and investment profiles, ready for leadership sign-off</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="casefile-card">
+        <p class="cf-source">Genpact Delivery Record</p>
+        <div class="cf-facts">
+          <div class="cf-fact">
+            <span class="cf-label">Delivered scope</span>
+            <span class="cf-value">Competitive landscape of 4 established providers in the SME segment — no entry recommendations, no investment profiles</span>
+          </div>
+          <div class="cf-fact">
+            <span class="cf-label">Final presentation — Dec 3</span>
+            <span class="cf-value">Attendees: Commercial Strategy Analyst, 2 junior stakeholders · MetLife Head of Product Strategy: not present</span>
+          </div>
+          <div class="cf-fact">
+            <span class="cf-label">Timeline</span>
+            <span class="cf-value">Delivered 8 days past agreed date · MetLife acknowledged receipt · No escalation raised</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="casefile-card">
+        <p class="cf-source">Post-Delivery Log</p>
+        <div class="cf-facts">
+          <div class="cf-fact">
+            <span class="cf-label">Dec 10</span>
+            <span class="cf-value">Genpact Engagement Director emailed MetLife primary contact — no response</span>
+          </div>
+          <div class="cf-fact">
+            <span class="cf-label">Jan 7</span>
+            <span class="cf-value">Second follow-up email sent — no response</span>
+          </div>
+          <div class="cf-fact">
+            <span class="cf-label">CSAT score</span>
+            <span class="cf-value">MetLife rated this engagement 61 — down from 78 on the previous Genpact engagement · No retrospective call held</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="step-section" id="activity-section">
+    <div class="step-header">
+      <div class="step-badge">AI</div>
+      <div>
+        <p class="step-eyebrow">AI Research Output &nbsp;·&nbsp; 5 Findings</p>
+        <h2 class="step-title">Select the combination that explains why MetLife went silent</h2>
+        <p class="step-desc">AI pulled these from the engagement file. You can select one finding, all five, or any combination — the final judgment belongs to you. Select what you believe explains the root cause, then submit.</p>
+      </div>
+    </div>
+
+    <div class="findings-grid">
+
+      <div class="finding-card" id="card-1" onclick="toggleCard(1)">
+        <div class="finding-num">01</div>
+        <div class="finding-body">
+          <p class="finding-source">From: MetLife research brief vs. Genpact final report</p>
+          <p class="finding-text">MetLife's brief asked for go-to-market entry recommendations for the SME group benefits segment — specifically 3 to 5 options with risk and investment profiles. The Genpact report delivered a competitive landscape of existing providers. No entry options. No recommendations. The brief was not answered.</p>
+        </div>
+        <div class="finding-check">
+          <svg class="check-icon" width="12" height="10" viewBox="0 0 12 10" fill="none"><path d="M1.5 5L4.5 8L10.5 1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+
+      <div class="finding-card" id="card-2" onclick="toggleCard(2)">
+        <div class="finding-num">02</div>
+        <div class="finding-body">
+          <p class="finding-source">From: Stakeholder engagement log</p>
+          <p class="finding-text">Every Genpact touchpoint — initial brief, mid-point check-in, final presentation — involved a Commercial Strategy Analyst and two junior MetLife stakeholders. MetLife's Head of Product Strategy, who holds sign-off authority for new market entries, was never in the room and received no direct communication from Genpact.</p>
+        </div>
+        <div class="finding-check">
+          <svg class="check-icon" width="12" height="10" viewBox="0 0 12 10" fill="none"><path d="M1.5 5L4.5 8L10.5 1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+
+      <div class="finding-card" id="card-3" onclick="toggleCard(3)">
+        <div class="finding-num">03</div>
+        <div class="finding-body">
+          <p class="finding-source">From: Project delivery timeline</p>
+          <p class="finding-text">The final report was delivered 8 days past the agreed deadline. MetLife acknowledged receipt by email. No complaint or escalation was raised at the time of delivery.</p>
+        </div>
+        <div class="finding-check">
+          <svg class="check-icon" width="12" height="10" viewBox="0 0 12 10" fill="none"><path d="M1.5 5L4.5 8L10.5 1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+
+      <div class="finding-card" id="card-4" onclick="toggleCard(4)">
+        <div class="finding-num">04</div>
+        <div class="finding-body">
+          <p class="finding-source">From: MetLife satisfaction survey</p>
+          <p class="finding-text">MetLife rated this Genpact engagement at 61 on the client satisfaction survey — down from 78 on the previous engagement. The largest single-project drop recorded on the MetLife account this year.</p>
+        </div>
+        <div class="finding-check">
+          <svg class="check-icon" width="12" height="10" viewBox="0 0 12 10" fill="none"><path d="M1.5 5L4.5 8L10.5 1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+
+      <div class="finding-card" id="card-5" onclick="toggleCard(5)">
+        <div class="finding-num">05</div>
+        <div class="finding-body">
+          <p class="finding-source">From: Genpact internal QA log</p>
+          <p class="finding-text">The report went through three rounds of internal quality review before delivery. All three focused on data accuracy, source quality, and citation standards. None of the reviews checked whether the deliverable answered the original MetLife brief.</p>
+        </div>
+        <div class="finding-check">
+          <svg class="check-icon" width="12" height="10" viewBox="0 0 12 10" fill="none"><path d="M1.5 5L4.5 8L10.5 1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="submit-row">
+      <span class="selection-label" id="sel-label">Select at least one finding to continue</span>
+      <button class="btn-primary" id="btn-submit" disabled onclick="submitAnswer()">Submit</button>
+    </div>
+  </section>
+
+  <section class="reveal-section hidden" id="reveal-section">
+    <div>
+      <p class="step-eyebrow">The Answer</p>
+      <p class="reveal-result" id="reveal-title">Sharp eye.</p>
+      <p class="reveal-desc" id="reveal-desc">You identified both root causes — and kept the noise out.</p>
+    </div>
+
+    <div class="score-block" id="score-block">
+      <div class="score-number-row">
+        <span class="score-number" id="score-number">0</span>
+        <span class="score-denom">/100</span>
+        <span class="score-band" id="score-band"></span>
+      </div>
+      <p class="score-line" id="score-line"></p>
+    </div>
+
+    <div class="reveal-findings" id="reveal-findings"></div>
+
+    <div class="explanation-box">
+      <p class="expl-eyebrow">Why these two, together</p>
+      <p class="expl-title">Genpact answered the wrong question — and never reached the right person at MetLife.</p>
+      <p class="expl-text">Finding 1 is exactly what "Before It Leaves the Room" asks: <em>Am I answering the question asked — not the one AI answered?</em> The Genpact report delivered a competitive landscape when MetLife needed entry recommendations. Finding 2: the person with authority to act was never in the room. AI optimises for the prompt it was given — it did not flag the drift. That is the practitioner's responsibility. Either gap alone is serious. Together, they made a follow-up conversation almost impossible. Findings 3, 4, and 5 are real — but they describe what happened after the breakdown, not why it happened.</p>
+    </div>
+
+    <div class="nn-strip">
+      <div class="nn-icon">1</div>
+      <div>
+        <p class="nn-label">Non-Negotiable #1 — From the session</p>
+        <p class="nn-text"><strong>Define the question before you prompt.</strong> Write it in one sentence before you open the AI tool. If you cannot define it clearly, you are not ready to begin the research.</p>
+      </div>
+    </div>
+
+    <div class="try-again-row">
+      <button class="btn-secondary" onclick="resetActivity()">Try again</button>
+    </div>
+  </section>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+var selected = new Set();
+var timerSecs = 180;
+var timerInt  = null;
+var submitted = false;
+var CORRECT   = [1, 2];
+
+var findings = [
+  { n:1, source:'MetLife research brief vs. Genpact final report', short:'MetLife asked for entry recommendations. Genpact delivered a competitive landscape. The brief was not answered.' },
+  { n:2, source:'Stakeholder engagement log',                      short:'MetLife\'s Head of Product Strategy — the decision-maker — was never in the room and never contacted.' },
+  { n:3, source:'Project delivery timeline',                       short:'Report delivered 8 days late. MetLife acknowledged it. No complaint or escalation was raised.' },
+  { n:4, source:'MetLife satisfaction survey',                     short:'CSAT dropped from 78 to 61 — the largest single-project drop on the MetLife account this year.' },
+  { n:5, source:'Genpact internal QA log',                        short:'Three QA reviews checked data accuracy. None asked: "Am I answering the question asked — not the one AI answered?"' }
+];
+
+function calculateScore(got, wrong) {
+  var score = got.length * 40;
+  score -= wrong.length * 20;
+  if (got.length === CORRECT.length && wrong.length === 0) score += 20;
+  return Math.max(0, Math.min(100, score));
+}
+
+function getScoreBand(score) {
+  if (score >= 85) return { label: 'Expert read',      cls: 'band-expert'  };
+  if (score >= 60) return { label: 'Strong instincts', cls: 'band-strong'  };
+  if (score >= 35) return { label: 'Developing',       cls: 'band-develop' };
+  return                   { label: 'Keep looking',    cls: 'band-low'     };
+}
+
+function getScoreLine(got, wrong) {
+  if (got.length === CORRECT.length && wrong.length === 0)
+    return 'Both root causes identified — no noise added.';
+  if (got.length === CORRECT.length && wrong.length > 0)
+    return 'Both root causes found, but ' + wrong.length + ' symptom' + (wrong.length > 1 ? 's' : '') + ' mixed in reduced your score.';
+  if (got.length === 1 && wrong.length === 0)
+    return 'One root cause identified — the second one was missed.';
+  if (got.length === 1 && wrong.length > 0)
+    return 'One root cause found, but wrong picks reduced your score.';
+  return 'Neither root cause was selected — the chosen findings are real data, but not explanatory.';
+}
+
+function animateScore(target) {
+  var el = document.getElementById('score-number');
+  var start = null;
+  var duration = 700;
+  function step(ts) {
+    if (!start) start = ts;
+    var progress = Math.min((ts - start) / duration, 1);
+    var ease = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.round(target * ease);
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+function startTimer() {
+  document.getElementById('btn-start').disabled = true;
+  document.getElementById('timer-status').textContent = 'Timer running';
+  timerInt = setInterval(function() {
+    timerSecs--;
+    var m = Math.floor(timerSecs / 60);
+    var s = timerSecs % 60;
+    var el = document.getElementById('timer-display');
+    el.textContent = m + ':' + (s < 10 ? '0' : '') + s;
+    if (timerSecs <= 30) el.classList.add('urgent');
+    if (timerSecs <= 0) {
+      clearInterval(timerInt);
+      document.getElementById('timer-status').textContent = "Time's up — submit when ready";
+    }
+  }, 1000);
+}
+
+function toggleCard(n) {
+  if (submitted) return;
+  var card = document.getElementById('card-' + n);
+  if (selected.has(n)) { selected.delete(n); card.classList.remove('selected'); }
+  else                  { selected.add(n);    card.classList.add('selected');    }
+  updateSubmit();
+}
+
+function updateSubmit() {
+  var c = selected.size;
+  document.getElementById('btn-submit').disabled = c === 0;
+  document.getElementById('sel-label').textContent =
+    c === 0 ? 'Select at least one finding to continue' :
+    c === 1 ? '1 finding selected' : c + ' findings selected';
+}
+
+function submitAnswer() {
+  if (selected.size === 0 || submitted) return;
+  submitted = true;
+  clearInterval(timerInt);
+  document.getElementById('timer-status').textContent = 'Submitted';
+
+  var got    = CORRECT.filter(function(n){ return selected.has(n); });
+  var wrong  = Array.from(selected).filter(function(n){ return CORRECT.indexOf(n) === -1; });
+  var missed = CORRECT.filter(function(n){ return !selected.has(n); });
+
+  var score = calculateScore(got, wrong);
+  var band  = getScoreBand(score);
+  var line  = getScoreLine(got, wrong);
+  document.getElementById('score-band').textContent  = band.label;
+  document.getElementById('score-band').className    = 'score-band ' + band.cls;
+  document.getElementById('score-line').textContent  = line;
+
+  var title, desc, cls;
+  if (got.length === 2 && wrong.length === 0) {
+    title = 'Sharp eye.';        desc = 'You identified both root causes — and kept the noise out.';                              cls = 'r-correct';
+  } else if (got.length === 2) {
+    title = 'Right instincts.';  desc = 'You found both root causes, but mixed them with findings that are symptoms — not causes.'; cls = 'r-partial';
+  } else if (got.length === 1) {
+    title = 'Half the picture.'; desc = 'You caught one of the two root causes. The other explains why this one alone isn\'t enough.'; cls = 'r-partial';
+  } else {
+    title = 'Let\'s look again.'; desc = 'The findings you selected are real data — but they describe consequences, not root causes.';  cls = 'r-miss';
+  }
+
+  document.getElementById('reveal-title').textContent = title;
+  document.getElementById('reveal-title').className = 'reveal-result ' + cls;
+  document.getElementById('reveal-desc').textContent = desc;
+
+  var container = document.getElementById('reveal-findings');
+  container.innerHTML = '';
+  findings.forEach(function(f) {
+    var isCorrect  = CORRECT.indexOf(f.n) !== -1;
+    var wasPicked  = selected.has(f.n);
+    var rfCls, tagCls, tagTxt, verdict;
+
+    if (isCorrect && wasPicked)  { rfCls='rf-correct'; tagCls='tag-root';   tagTxt='Root cause'; verdict='This directly blocked the decision.'; }
+    else if (isCorrect)          { rfCls='rf-missed';  tagCls='tag-missed'; tagTxt='Missed';     verdict='This was also a root cause.'; }
+    else if (wasPicked)          { rfCls='rf-wrong';   tagCls='tag-noise';  tagTxt='Symptom';    verdict='Real data — but a consequence, not a cause.'; }
+    else                         { rfCls='rf-neutral'; tagCls='';           tagTxt='';           verdict=''; }
+
+    var d = document.createElement('div');
+    d.className = 'rfinding ' + rfCls;
+    d.innerHTML =
+      '<div class="rfinding-num">0' + f.n + '</div>' +
+      '<div class="rfinding-body">' +
+        '<p class="rfinding-source">' + f.source + '</p>' +
+        '<p class="rfinding-text">'   + f.short  + '</p>' +
+        (verdict ? '<p class="rfinding-verdict">' + verdict + '</p>' : '') +
+      '</div>' +
+      (tagTxt ? '<span class="rfinding-tag ' + tagCls + '">' + tagTxt + '</span>' : '');
+    container.appendChild(d);
+  });
+
+  var rev = document.getElementById('reveal-section');
+  rev.classList.remove('hidden');
+  gsap.from(rev, { opacity: 0, y: 24, duration: 0.5, ease: 'power2.out' });
+  setTimeout(function(){ rev.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 100);
+  setTimeout(function(){ animateScore(score); }, 400);
+}
+
+function resetActivity() {
+  selected.clear();
+  submitted = false;
+  timerSecs = 180;
+  clearInterval(timerInt);
+
+  document.getElementById('timer-display').textContent = '3:00';
+  document.getElementById('timer-display').classList.remove('urgent');
+  document.getElementById('timer-status').textContent = 'Ready when you are';
+  document.getElementById('btn-start').disabled = false;
+  document.getElementById('btn-submit').disabled = true;
+  document.getElementById('sel-label').textContent = 'Select at least one finding to continue';
+  document.getElementById('reveal-section').classList.add('hidden');
+  document.querySelectorAll('.finding-card').forEach(function(c){ c.classList.remove('selected'); });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
